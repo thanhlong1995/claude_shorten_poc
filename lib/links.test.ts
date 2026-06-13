@@ -1,0 +1,40 @@
+import { describe, it, expect, beforeEach } from 'vitest';
+import { generateCode, createLink, findByCode } from './links';
+import { resetDb } from './db';
+
+beforeEach(() => resetDb());
+
+describe('generateCode', () => {
+  it('returns a 6-character string', () => {
+    expect(generateCode()).toHaveLength(6);
+  });
+
+  it('uses only alphanumeric characters', () => {
+    for (let i = 0; i < 20; i++) {
+      expect(generateCode()).toMatch(/^[a-zA-Z0-9]{6}$/);
+    }
+  });
+});
+
+describe('createLink', () => {
+  it('inserts a link and returns a 6-char code', () => {
+    const code = createLink('https://example.com');
+    expect(code).toMatch(/^[a-zA-Z0-9]{6}$/);
+  });
+
+  it('inserted link is retrievable by code', () => {
+    const code = createLink('https://example.com');
+    expect(findByCode(code)).toBe('https://example.com');
+  });
+});
+
+describe('findByCode', () => {
+  it('returns the URL for an existing code', () => {
+    const code = createLink('https://example.com/page');
+    expect(findByCode(code)).toBe('https://example.com/page');
+  });
+
+  it('returns null for an unknown code', () => {
+    expect(findByCode('xxxxxx')).toBeNull();
+  });
+});
