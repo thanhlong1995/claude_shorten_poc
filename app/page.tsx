@@ -205,6 +205,18 @@ const STYLES = `
   to   { transform: translateY(0); }
 }
 
+.sh-stats-link {
+  display: block;
+  margin-top: 22px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-decoration: none;
+  text-align: right;
+}
+.sh-stats-link:hover { color: var(--ink-soft); }
+
 @media (max-width: 520px) {
   .sh-card { padding: 30px 22px 26px; border-radius: 18px; }
   .sh-form { flex-direction: column; }
@@ -376,6 +388,8 @@ export default function Page() {
             </button>
           </div>
         )}
+
+        <a href="/stats" className="sh-stats-link">Stats →</a>
       </div>
     </main>
   );
