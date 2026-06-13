@@ -15,7 +15,7 @@ export function createLink(url: string): string {
   for (let attempt = 0; attempt < 5; attempt++) {
     const code = generateCode();
     if (!links[code]) {
-      links[code] = url;
+      links[code] = { url, clicks: 0, createdAt: Date.now() };
       writeLinks(links);
       return code;
     }
@@ -25,5 +25,20 @@ export function createLink(url: string): string {
 
 export function findByCode(code: string): string | null {
   const links = readLinks();
-  return links[code] ?? null;
+  return links[code]?.url ?? null;
+}
+
+export function incrementClicks(code: string): void {
+  const links = readLinks();
+  if (links[code]) {
+    links[code].clicks += 1;
+    writeLinks(links);
+  }
+}
+
+export function getAllLinks(): Array<{ code: string; url: string; clicks: number; createdAt: number }> {
+  const links = readLinks();
+  return Object.entries(links)
+    .map(([code, entry]) => ({ code, ...entry }))
+    .sort((a, b) => b.clicks - a.clicks);
 }

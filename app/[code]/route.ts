@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { findByCode } from '@/lib/links';
+import { findByCode, incrementClicks } from '@/lib/links';
 
 export async function GET(
   _request: Request,
@@ -12,5 +12,6 @@ export async function GET(
     return new NextResponse('Not found', { status: 404 });
   }
 
+  incrementClicks(code);
   return NextResponse.redirect(url, { status: 301 });
 }
